@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>preview</title>
+<body style="margin:0;font-family:system-ui,sans-serif"><script>
+// Runs inside a sandboxed iframe (opaque origin). The parent posts the generated HTML; we render it in place.
+addEventListener('message', e => { if (e.source !== parent || typeof e.data !== 'object' || typeof e.data.html !== 'string') return; document.open(); document.write(e.data.html.slice(0, 2000000)); document.close(); });
+parent.postMessage({ ready: true }, '*');
+</script>
