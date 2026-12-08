@@ -1,0 +1,25 @@
+# Render FREE plan (no disk): the database and small uploaded files are copied to an S3-compatible bucket (Cloudflare R2 / Backblaze B2 ...)
+# and restored on every start. Keep the site awake with an UptimeRobot monitor on /api/healthz. Step by step: DEPLOY-RENDER-FREE.md
+services:
+  - type: web
+    name: ai-platform
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/healthz
+    envVars:
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: APP_SECRET, generateValue: true }     # encrypts AI keys inside the backup: write this value down, losing it makes saved keys unreadable
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: COOKIE_SECURE, value: "1" }
+      - { key: BACKUP_S3_ENDPOINT, sync: false }     # R2: https://<account-id>.r2.cloudflarestorage.com   B2: https://s3.<region>.backblazeb2.com
+      - { key: BACKUP_S3_BUCKET, sync: false }
+      - { key: BACKUP_S3_KEY_ID, sync: false }
+      - { key: BACKUP_S3_SECRET, sync: false }
+      - { key: BACKUP_S3_REGION, value: auto }       # B2: the region in the endpoint, e.g. us-west-004
+      - { key: BACKUP_S3_PREFIX, value: ai-platform/ }
+      - { key: AI_KEY_GEMINI, sync: false }          # optional: free-tier AI keys, applied on every start
+      - { key: AI_KEY_GROQ, sync: false }
+      - { key: APP_SETTINGS, value: '{"upload.max_bytes":104857600,"ai.daily_quota":30,"upload.require_free_space":false}' }
