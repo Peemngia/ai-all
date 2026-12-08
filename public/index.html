@@ -1,0 +1,26 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI</title><link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#D97757"></head>
+<body>
+<button id="menubtn" class="ghost" aria-label="Menu" aria-controls="side" aria-expanded="false" data-i18n-al="nav.menu">☰</button><div id="scrim" hidden></div>
+<aside id="side" aria-label="Chats">
+  <div class="sidehead"><div id="brand" class="grow">…</div><button id="sidecollapse" class="ghost" aria-label="Close sidebar" data-i18n-al="side.close">«</button></div>
+  <button class="primary" id="newchat" data-i18n="chat.new"></button>
+  <input id="convq" type="search" data-i18n-ph="chat.search" aria-label="search chats">
+  <div id="convs" role="list"></div>
+  <div class="sidefoot">
+    <div id="usermenu" role="menu" hidden>
+      <div id="menuacct"></div>
+      <nav aria-label="main"><a href="#/chat" data-i18n="nav.chat"></a><a href="#/status" data-i18n="nav.status"></a><a href="#/tools" data-i18n="nav.tools"></a><a href="#/files" data-i18n="nav.files"></a><a href="#/video" data-i18n="nav.video"></a><a href="#/qr" data-i18n="nav.qr"></a><a href="#/donate" data-i18n="nav.donate"></a><a href="#/feedback" data-i18n="nav.feedback"></a><a href="#/help" data-i18n="nav.help"></a><a href="#/roadmap" data-i18n="nav.roadmap"></a></nav>
+      <div class="menurow"><label class="sr" for="themesel">Theme</label><select id="themesel"><option value="light" data-i18n="theme.light"></option><option value="dark" data-i18n="theme.dark"></option><option value="mono-bw" data-i18n="theme.bw"></option><option value="mono-gray" data-i18n="theme.gray"></option><option value="mono-black" data-i18n="theme.black"></option><option value="mono-light" data-i18n="theme.lightgray"></option></select><button id="langbtn" class="ghost">EN/ไทย</button></div>
+      <button id="menufb" class="ghost menuitem" data-i18n="help.feedback_page"></button><button id="settingsbtn" class="ghost menuitem" data-i18n="chat.settings"></button>
+      <div id="quota" class="muted"></div>
+    </div>
+    <button id="acct" class="ghost" aria-haspopup="menu" aria-expanded="false"></button>
+  </div>
+</aside>
+<div id="cmenu" role="menu" hidden></div>
+<main id="view" tabindex="-1"></main>
+<dialog id="login"><form method="dialog" id="loginform" class="stack"><h2 data-i18n="auth.login"></h2>
+<input name="email" type="email" required autocomplete="username" data-i18n-ph="auth.email" style="width:100%"><input name="name" data-i18n-ph="auth.name" autocomplete="name" style="width:100%;display:none"><input name="password" type="password" required autocomplete="current-password" data-i18n-ph="auth.password" style="width:100%"><input name="invite" data-i18n-ph="auth.invite" autocomplete="off" style="width:100%;display:none">
+<div class="row"><button class="primary" value="ok" data-i18n="auth.submit"></button><button type="button" class="ghost" id="toggle" data-i18n="auth.register"></button><button type="button" class="ghost" id="closelogin" data-i18n="common.cancel"></button></div><div id="loginerr" class="muted" role="alert"></div><div id="loginnote" class="muted"></div></form></dialog>
+<dialog id="settings"><div class="stack"><h2 data-i18n="chat.settings"></h2><label><span data-i18n="chat.fontsize"></span><input id="fz" type="range" min="12" max="20" style="width:100%"></label><label><span data-i18n="chat.temperature"></span><input id="temp" type="number" step="0.1" min="0" max="2" style="width:100%"></label><label><span data-i18n="chat.instructions"></span><textarea id="instr" rows="4" style="width:100%" data-i18n-ph="chat.instructions_ph"></textarea></label><button id="instrsave" data-i18n="common.save"></button><div id="memwrap" class="stack"><b data-i18n="chat.memory"></b><small class="muted" data-i18n="chat.memory_note"></small><div id="memlist" class="stack"></div><div class="row"><input id="memnew" maxlength="300" data-i18n-ph="chat.memory_ph" style="flex:1"><button id="memadd" data-i18n="common.add"></button><button id="memclear" class="ghost" data-i18n="chat.memory_clear"></button></div></div><button id="expall" data-i18n="chat.export_all"></button><button id="imp" data-i18n="chat.import"></button><button id="delall" data-i18n="chat.delete_all"></button><input id="impfile" type="file" accept=".json,application/json" class="sr" tabindex="-1"><form id="pwform" class="stack"><b data-i18n="chat.change_pw"></b><input name="old" type="password" required autocomplete="current-password" data-i18n-ph="chat.old_pw" style="width:100%"><input name="new" type="password" required autocomplete="new-password" data-i18n-ph="auth.password" style="width:100%"><button data-i18n="common.save"></button></form><button id="settingsclose" data-i18n="common.close"></button></div></dialog>
+<script src="/themes.js"></script><script src="/common.js"></script><script src="/uploader.js"></script><script src="/chat.js"></script><script src="/help.js"></script><script src="/app.js"></script></body></html>

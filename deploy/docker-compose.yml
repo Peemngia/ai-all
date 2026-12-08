@@ -1,0 +1,25 @@
+services:
+  app:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    restart: unless-stopped
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      SLIP_KEY_HEX: ${SLIP_KEY_HEX:-}
+    volumes: [ "appdata:/data" ]
+    expose: [ "3000" ]
+  caddy:                      # automatic HTTPS via Let's Encrypt
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: [ "80:80", "443:443" ]
+    environment: { DOMAIN: "${DOMAIN:?set DOMAIN in .env}" }
+    volumes: [ "./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data", "caddy_config:/config" ]
+    depends_on: [ app ]
+  backup:                     # nightly SQLite backup at 03:00
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    restart: unless-stopped
+    user: root
+    entrypoint: ["/bin/sh","-c","while true; do sleep $$(( ( $$(date -d 'tomorrow 03:00' +%s) - $$(date +%s) ) )) 2>/dev/null || sleep 86400; node scripts/backup.js; done"]
+    environment: { DATA_DIR: /data, BACKUP_KEEP: "14" }
+    volumes: [ "appdata:/data" ]
+volumes: { appdata: {}, caddy_data: {}, caddy_config: {} }

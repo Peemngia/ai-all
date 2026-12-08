@@ -1,0 +1,7 @@
+{$DOMAIN} {
+	encode zstd gzip
+	request_body { max_size 8MB }   # chunks are 8 MB by default; raise if you raise upload.chunk_bytes
+	reverse_proxy app:3000 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
